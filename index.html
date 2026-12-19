@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#627f2d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>A compass to JR's heart</title>
+  <meta name="description" content="Three stops. Follow the green flag.">
+  <meta property="og:title" content="A compass to JR's heart">
+  <meta property="og:description" content="Three stops. Follow the green flag.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236b8933'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%23f4e8c1' stroke='%231b221a' stroke-width='2.5'/%3E%3Cline x1='30' y1='13' x2='30' y2='51' stroke='%231b221a' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M30 15c7-2 12 2 18 0-2 5-2 10 0 14-6 2-11-2-18 0z' fill='%231f7a3a' stroke='%231b221a' stroke-width='2.2' stroke-linejoin='round'/%3E%3Ccircle cx='30' cy='35' r='3' fill='%23263d31'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%236b8933'/%3E%3Ccircle cx='90' cy='90' r='64' fill='%23f4e8c1' stroke='%231b221a' stroke-width='6'/%3E%3Cline x1='84' y1='38' x2='84' y2='142' stroke='%231b221a' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M84 44c20-6 34 6 50 0-6 14-6 28 0 38-16 6-30-6-50 0z' fill='%231f7a3a' stroke='%231b221a' stroke-width='5.5' stroke-linejoin='round'/%3E%3Ccircle cx='84' cy='98' r='8' fill='%23263d31'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,500..700;1,9..144,100,1,500..700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..500&family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,500..700;1,9..144,100,1,500..700&display=swap"></noscript>
+  <style>
+    :root {
+      --bg-olive: #6c8a34;
+      --bg-olive-deep: #5e7a2a;
+      --bg-olive-mid: #688631;
+      --bg-olive-warm: #75933b;
+      --bg-olive-pill: #455c1d;
+      --cream: #ecd89e;
+      --cream-light: #f4e8c1;
+      --cream-soft: rgba(244, 232, 193, 0.9);
+      --ink: #1b221a;
+      --ink-muted: #3d4834;
+      --ink-line: rgba(27, 34, 26, 0.28);
+      --pine: #263d31;
+      --pine-press: #1c2f25;
+      --wine-burgundy: #6c252b;
+      --wine-mauve: #9a6a76;
+      --flag-green: #1f7a3a;
+      --flag-red: #a3232f;
+      --star-yellow: #f7e775;
+      --star-pink: #f0c3ce;
+      --font-display: "Fraunces", Georgia, "Iowan Old Style", serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-label: 14px 16px 15px 13px;
+      --radius-btn: 9999px;
+      --radius-pill: 24px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--star-yellow);
+      color: var(--ink);
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg-olive-deep);
+      scrollbar-color: var(--pine) var(--bg-olive-deep);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.48;
+      color: var(--ink);
+      background-color: var(--bg-olive);
+      background-image:
+        radial-gradient(120% 70% at 18% 8%, rgba(84, 111, 35, 0.72) 0%, transparent 62%),
+        radial-gradient(100% 65% at 88% 14%, rgba(88, 116, 37, 0.56) 0%, transparent 58%),
+        radial-gradient(90% 80% at 82% 84%, rgba(124, 154, 65, 0.45) 0%, transparent 64%),
+        radial-gradient(85% 75% at 12% 76%, rgba(92, 120, 40, 0.42) 0%, transparent 60%),
+        linear-gradient(180deg, var(--bg-olive-deep) 0%, var(--bg-olive) 38%, var(--bg-olive-warm) 100%);
+      background-attachment: scroll;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2.5px solid var(--star-yellow);
+      outline-offset: 3px;
+    }
+
+    .label-card button:focus-visible,
+    .sheet-card button:focus-visible,
+    .browser-banner button:focus-visible,
+    .coaster-overlay button:focus-visible {
+      outline-color: var(--pine);
+    }
+
+    .sr-only {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Ambient floating stars framing the edges */
+    .canvas-shell {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: calc(var(--safe-top) + 12px) 18px calc(var(--safe-bottom) + 18px);
+      isolation: isolate;
+    }
+
+    .canvas-shell.has-demo {
+      padding-bottom: calc(var(--safe-bottom) + 74px);
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .ambient-mark {
+      position: absolute;
+      aspect-ratio: 1;
+      height: auto;
+      opacity: 0.92;
+    }
+
+    .ambient-mark--tl { top: 48px; left: 16px; width: 30px; transform: rotate(-14deg); }
+    .ambient-mark--tr { top: 76px; right: 18px; width: 24px; transform: rotate(18deg); }
+    .ambient-mark--ml { top: 44%; left: 12px; width: 22px; transform: rotate(10deg); }
+    .ambient-mark--mr { top: 40%; right: 12px; width: 28px; transform: rotate(-20deg); }
+    .ambient-mark--bl { bottom: 26%; left: 14px; width: 24px; transform: rotate(24deg); }
+    .ambient-mark--br { bottom: 28%; right: 14px; width: 22px; transform: rotate(-12deg); }
+
+    @media (max-width: 440px) {
+      .ambient-mark--ml,
+      .ambient-mark--mr,
+      .ambient-mark--bl,
+      .ambient-mark--br {
+        display: none;
+      }
+    }
+
+    .app-column {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* In-app browser warning banner */
+    .browser-banner {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 10px 12px 10px 14px;
+      background: var(--star-yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .browser-banner__close {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: var(--cream-light);
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .browser-banner__close:active {
+      transform: scale(0.94);
+    }
+
+    /* 3-glass tasting-flight progress bar */
+    .flight-header {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 20px;
+      padding: 2px 0 8px;
+      min-height: 60px;
+    }
+
+    .glass-step {
+      position: relative;
+      width: 52px;
+      height: 58px;
+      padding: 4px;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transition: transform 220ms var(--ease-out-expo);
+    }
+
+    .glass-step[aria-disabled="true"] {
+      cursor: default;
+    }
+
+    .glass-step:not([aria-disabled="true"]):active {
+      transform: scale(0.92);
+    }
+
+    .glass-step svg.glass-icon {
+      width: 38px;
+      height: 48px;
+      overflow: visible;
+    }
+
+    .glass-step .glass-bowl-tint {
+      fill: var(--cream-light);
+      opacity: 0.24;
+      transition: opacity 280ms var(--ease-out-expo);
+    }
+
+    .glass-step .glass-wine {
+      opacity: 0;
+      transform-origin: center bottom;
+      transform: scaleY(0.15);
+      transition: opacity 320ms var(--ease-out-expo), transform 460ms var(--ease-out-expo);
+    }
+
+    .glass-step .glass-stroke {
+      stroke: var(--ink);
+      stroke-width: 2.1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .glass-step .glass-badge {
+      position: absolute;
+      top: 0;
+      right: 5px;
+      width: 15px;
+      height: 15px;
+      opacity: 0;
+      transform: scale(0.4) rotate(-20deg);
+      transition: opacity 280ms var(--ease-out-expo), transform 380ms var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .glass-step.is-active .glass-bowl-tint {
+      opacity: 0.68;
+    }
+
+    .glass-step.is-active .glass-badge {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .glass-step.is-done .glass-bowl-tint {
+      opacity: 0.78;
+    }
+
+    .glass-step.is-done .glass-wine {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .glass-step.is-done:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Screens */
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* 1. Welcome cover */
+    .welcome-screen {
+      justify-content: space-between;
+      text-align: center;
+      padding-top: clamp(44px, 11dvh, 96px);
+      gap: 24px;
+    }
+
+    .welcome-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      max-width: 340px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2.55rem, 11vw, 3.35rem);
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      color: var(--cream-light);
+      text-wrap: balance;
+    }
+
+    .subtitle-pill {
+      margin: 0;
+      padding: 8px 16px;
+      background: var(--cream);
+      color: var(--ink);
+      border: 1.8px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .welcome-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .welcome-art {
+      width: min(100%, 396px);
+      height: auto;
+      display: block;
+      margin-top: auto;
+      margin-bottom: -16px;
+    }
+
+    /* Shared primary & secondary buttons */
+    .btn-primary {
+      appearance: none;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-btn);
+      background: var(--pine);
+      color: var(--cream-light);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 16px 32px;
+      min-height: 52px;
+      min-width: 210px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 160ms var(--ease-out-expo), background-color 160ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--pine-press);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1.8px solid var(--ink);
+      border-radius: var(--radius-btn);
+      background: var(--cream-light);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.2;
+      padding: 10px 18px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.97);
+    }
+
+    /* 2. Navigation screen */
+    .nav-screen {
+      justify-content: flex-start;
+      gap: clamp(10px, 1.9dvh, 18px);
+      padding-top: 2px;
+    }
+
+    .coaster-stage {
+      position: relative;
+      width: clamp(216px, 33dvh, 272px);
+      height: clamp(216px, 33dvh, 272px);
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+    }
+
+    @media (max-height: 700px) {
+      .nav-screen {
+        gap: 8px;
+      }
+      .coaster-stage {
+        width: 196px;
+        height: 196px;
+      }
+      .label-card {
+        padding: 12px 16px 16px;
+      }
+      .label-card__body {
+        font-size: 0.9375rem;
+        line-height: 1.44;
+      }
+      .distance-value {
+        font-size: 2.1rem;
+      }
+    }
+
+    .coaster-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .needle-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(0deg);
+      will-change: transform;
+      transition: opacity 260ms ease;
+      pointer-events: none;
+    }
+
+    .needle-layer.is-muted {
+      opacity: 0.14;
+    }
+
+    .needle-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Overlay inside the circular coaster */
+    .coaster-overlay {
+      position: absolute;
+      inset: 20px;
+      border-radius: 50%;
+      background: rgba(244, 232, 193, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .coaster-overlay__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .coaster-overlay__text {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      max-width: 24ch;
+    }
+
+    .coaster-overlay .btn-primary {
+      min-width: 0;
+      padding: 12px 20px;
+      font-size: 0.9375rem;
+      min-height: 46px;
+    }
+
+    .locating-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .locating-stars svg {
+      width: 22px;
+      height: 22px;
+      animation: star-pulse 1.5s ease-in-out infinite;
+    }
+
+    .locating-stars svg:nth-child(2) {
+      width: 28px;
+      height: 28px;
+      animation-delay: 0.25s;
+    }
+
+    .locating-stars svg:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    @keyframes star-pulse {
+      0%, 100% { transform: scale(0.88) rotate(-6deg); opacity: 0.72; }
+      50% { transform: scale(1.1) rotate(6deg); opacity: 1; }
+    }
+
+    /* Single contextual alert/hint pill */
+    .sensor-pill {
+      margin: 0;
+      padding: 4px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.8px solid var(--ink);
+      background: var(--star-yellow);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.3;
+      text-align: center;
+      max-width: 34ch;
+    }
+
+    .sensor-pill--alert {
+      background: var(--star-pink);
+    }
+
+    /* Distance & playful status readout */
+    .readout-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .distance-value {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.25rem, 9.5vw, 2.9rem);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--cream-light);
+    }
+
+    .status-pill {
+      margin: 0;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.8px solid var(--ink);
+      background: var(--cream-light);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 220ms ease;
+    }
+
+    .status-pill--green {
+      background: var(--star-yellow);
+    }
+
+    .status-pill--red {
+      background: var(--star-pink);
+    }
+
+    /* Cream wine-bottle label card */
+    .label-card {
+      width: 100%;
+      background: var(--cream-light);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-label);
+      padding: 18px 20px 20px;
+      position: relative;
+    }
+
+    .label-card__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .label-card__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .label-card__scribble {
+      display: block;
+      width: 88px;
+      height: 10px;
+      margin: 8px 0 10px;
+    }
+
+    .label-card__body {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--ink);
+      max-width: 65ch;
+    }
+
+    .label-card__sub {
+      margin: 10px 0 0;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    /* Discreet 2-second hold override */
+    .hold-wrap {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hold-btn {
+      appearance: none;
+      border: 1.5px solid rgba(27, 34, 26, 0.55);
+      border-radius: var(--radius-pill);
+      background: var(--bg-olive-pill);
+      color: var(--cream-light);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.2;
+      padding: 8px 14px 8px 10px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: transform 140ms ease, background-color 140ms ease;
+    }
+
+    .hold-btn.is-holding {
+      transform: scale(0.97);
+      background: var(--pine);
+    }
+
+    .hold-ring {
+      width: 20px;
+      height: 20px;
+      transform: rotate(-90deg);
+      flex: 0 0 auto;
+    }
+
+    .hold-ring__track {
+      fill: none;
+      stroke: rgba(244, 232, 193, 0.35);
+      stroke-width: 2.5;
+    }
+
+    .hold-ring__fill {
+      fill: none;
+      stroke: var(--star-yellow);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-dasharray: 50.265;
+      stroke-dashoffset: 50.265;
+    }
+
+    .storage-note {
+      margin: 4px 0 0;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-olive-pill);
+      color: var(--cream-light);
+      font-size: 0.75rem;
+      line-height: 1.3;
+      text-align: center;
+    }
+
+    /* 3. Arrival reveal screen */
+    .arrived-screen {
+      justify-content: center;
+      gap: 18px;
+      padding: 8px 0 12px;
+      text-align: center;
+    }
+
+    .arrived-crest {
+      width: 196px;
+      height: 92px;
+      display: block;
+    }
+
+    .arrived-screen.is-entering .arrived-crest {
+      animation: crest-pop 520ms var(--ease-out-expo) both;
+    }
+
+    @keyframes crest-pop {
+      0% { transform: scale(0.86); }
+      100% { transform: scale(1); }
+    }
+
+    .arrived-card {
+      text-align: center;
+      padding: 24px 22px 22px;
+    }
+
+    .arrived-card .label-card__scribble {
+      margin: 12px auto 14px;
+    }
+
+    .reveal-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2rem, 9vw, 2.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .reveal-tag {
+      margin: 6px 0 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--wine-burgundy);
+    }
+
+    .reveal-note {
+      margin: 0 auto;
+      font-size: 1.0625rem;
+      line-height: 1.48;
+      color: var(--ink);
+      max-width: 36ch;
+    }
+
+    .reveal-clue-recap {
+      margin: 16px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--ink-line);
+      font-size: 0.875rem;
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* 4. Finale screen */
+    .finale-screen {
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 6px 0 12px;
+      text-align: center;
+    }
+
+    .finale-crest {
+      width: 180px;
+      height: 108px;
+      display: block;
+    }
+
+    .finale-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(2.35rem, 10vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--cream-light);
+    }
+
+    .finale-note {
+      margin: -4px 0 2px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.8px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .menu-card {
+      text-align: left;
+      padding: 20px 20px 18px;
+    }
+
+    .menu-card__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .menu-card .label-card__scribble {
+      margin: 8px auto 12px;
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu-item {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid var(--ink-line);
+      align-items: baseline;
+    }
+
+    .menu-item:first-child {
+      border-top: 0;
+      padding-top: 4px;
+    }
+
+    .menu-item:last-child {
+      padding-bottom: 2px;
+    }
+
+    .menu-item__roman {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--wine-burgundy);
+    }
+
+    .menu-item__name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .menu-item__note {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }
+
+    .replay-area {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .replay-trigger {
+      appearance: none;
+      border: 1.5px solid rgba(27, 34, 26, 0.55);
+      border-radius: var(--radius-pill);
+      background: var(--bg-olive-pill);
+      color: var(--cream-light);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      min-height: 44px;
+    }
+
+    .replay-confirm {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .replay-confirm__text {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .replay-confirm__btns {
+      display: flex;
+      gap: 10px;
+    }
+
+    .replay-confirm .btn-primary {
+      min-width: 0;
+      padding: 10px 18px;
+      min-height: 44px;
+      font-size: 0.9375rem;
+    }
+
+    /* Completed-stop revisit bottom sheet */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(27, 34, 26, 0.52);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 14px calc(var(--safe-bottom) + 14px);
+    }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--cream-light);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 20px 20px 22px;
+      animation: sheet-rise 280ms var(--ease-out-expo) both;
+    }
+
+    @keyframes sheet-rise {
+      from { transform: translateY(20px); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.75rem;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .sheet-stop {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--wine-burgundy);
+    }
+
+    .sheet-close {
+      flex: 0 0 auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.8px solid var(--ink);
+      background: var(--cream);
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    /* Secret demo toolbar (?demo=1 only) */
+    .demo-dock {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(var(--safe-bottom) + 10px);
+      z-index: 30;
+      max-width: 430px;
+      margin: 0 auto;
+      background: var(--pine);
+      color: var(--cream-light);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 0.8125rem;
+    }
+
+    .demo-dock__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    .demo-dock__label {
+      font-weight: 600;
+    }
+
+    .demo-dock__toggle {
+      border: 1.5px solid var(--cream);
+      background: transparent;
+      color: var(--cream-light);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      min-height: 32px;
+    }
+
+    .demo-dock__body {
+      padding: 8px 12px 12px;
+      border-top: 1px solid rgba(244, 232, 193, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-row__key {
+      min-width: 58px;
+      font-weight: 600;
+      color: var(--cream);
+      font-size: 0.75rem;
+    }
+
+    .demo-chip {
+      border: 1.2px solid var(--cream);
+      background: transparent;
+      color: var(--cream-light);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      min-height: 28px;
+    }
+
+    .demo-chip.is-on {
+      background: var(--star-yellow);
+      color: var(--ink);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .demo-slider {
+      flex: 1;
+      min-width: 120px;
+      accent-color: var(--star-yellow);
+    }
+
+    .demo-val {
+      min-width: 54px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.75rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared vector artwork symbols inspired by the reference gouache illustration -->
+  <svg aria-hidden="true" hidden>
+    <defs>
+      <symbol id="sym-star-yellow" viewBox="0 0 36 36">
+        <path d="M18.4 3.2 L21.7 13.1 L32.2 12.6 L23.9 19.3 L27.6 29.8 L18.1 23.6 L9.1 30.2 L12.4 19.5 L4.1 13.1 L14.5 13.2 Z" fill="#f7e775" stroke="#1b221a" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="sym-star-pink" viewBox="0 0 36 36">
+        <path d="M17.6 3.5 L21.9 12.4 L31.6 11.2 L24.6 18.8 L28.9 28.4 L18.7 23.8 L10.2 30.4 L12.1 19.9 L3.8 14.3 L13.8 12.7 Z" fill="#f0c3ce" stroke="#1b221a" stroke-width="2" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="sym-star-six" viewBox="0 0 36 36">
+        <path d="M18 3 L21.2 12.2 L30.8 9.8 L24.6 17.8 L31.5 25.1 L21.6 23.4 L18.3 33 L14.8 23.6 L5 25.5 L11.5 17.9 L4.9 10.4 L14.7 12.3 Z" fill="#f0c3ce" stroke="#1b221a" stroke-width="1.8" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="sym-spark-pink" viewBox="0 0 64 78">
+        <path d="M31 35 L15 74" stroke="#f0c3ce" stroke-width="4" stroke-linecap="round"/>
+        <path d="M31 35 L15 74" stroke="#1b221a" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="32" cy="31" r="14" fill="#f0c3ce" opacity="0.88"/>
+        <path d="M32 6 L34 25 L52 12 L37 28 L59 29 L38 33 L54 49 L35 37 L38 56 L30 37 L15 49 L27 33 L8 28 L27 27 L14 11 L29 25 Z" fill="#f4e8c1" stroke="#1b221a" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="49" cy="19" r="1.7" fill="#1b221a"/>
+        <circle cx="14" cy="40" r="1.5" fill="#1b221a"/>
+      </symbol>
+      <symbol id="sym-spark-yellow" viewBox="0 0 64 78">
+        <path d="M33 35 L49 74" stroke="#f7e775" stroke-width="4" stroke-linecap="round"/>
+        <path d="M33 35 L49 74" stroke="#1b221a" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="32" cy="31" r="14" fill="#f7e775" opacity="0.9"/>
+        <path d="M32 5 L35 24 L51 11 L38 27 L58 28 L39 33 L53 48 L35 37 L34 56 L29 37 L14 48 L26 33 L7 30 L26 27 L13 12 L29 24 Z" fill="#f7e775" stroke="#1b221a" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="17" cy="20" r="1.6" fill="#1b221a"/>
+        <circle cx="47" cy="40" r="1.6" fill="#1b221a"/>
+      </symbol>
+      <symbol id="sym-scribble" viewBox="0 0 110 14">
+        <path d="M3 9 C18 2, 28 13, 44 6 C54 2, 60 11, 72 7 C84 3, 94 11, 107 5" fill="none" stroke="#1b221a" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="sym-close" viewBox="0 0 20 20">
+        <path d="M5 5 L15 15 M15 5 L5 15" stroke="#1b221a" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Subtle edge stars -->
+  <div class="ambient-layer" aria-hidden="true">
+    <svg class="ambient-mark ambient-mark--tl"><use href="#sym-star-yellow"/></svg>
+    <svg class="ambient-mark ambient-mark--tr"><use href="#sym-star-pink"/></svg>
+    <svg class="ambient-mark ambient-mark--ml"><use href="#sym-star-pink"/></svg>
+    <svg class="ambient-mark ambient-mark--mr"><use href="#sym-star-yellow"/></svg>
+    <svg class="ambient-mark ambient-mark--bl"><use href="#sym-star-yellow"/></svg>
+    <svg class="ambient-mark ambient-mark--br"><use href="#sym-star-pink"/></svg>
+  </div>
+
+  <div class="canvas-shell" id="canvasShell">
+    <div class="app-column">
+      <!-- Conditional in-app browser banner -->
+      <aside class="browser-banner" id="browserBanner" role="status" hidden>
+        <span>Open in Safari so the compass and saved progress work properly.</span>
+        <button type="button" class="browser-banner__close" id="dismissBannerBtn" aria-label="Dismiss Safari reminder">
+          <svg width="16" height="16" aria-hidden="true"><use href="#sym-close"/></svg>
+        </button>
+      </aside>
+
+      <!-- 3-glass tasting-flight progress bar -->
+      <header class="flight-header" id="flightHeader" aria-label="Stop progress" hidden>
+        <!-- Stop 1: Coupe -->
+        <button type="button" class="glass-step" data-glass="0" aria-disabled="true" aria-label="Stop 1, upcoming">
+          <svg class="glass-badge" aria-hidden="true"><use href="#sym-star-yellow"/></svg>
+          <svg class="glass-icon" viewBox="0 0 42 52" aria-hidden="true">
+            <path class="glass-bowl-tint" d="M6 12 C6 24, 13 28, 21 28 C29 28, 36 24, 36 12 Z"/>
+            <path class="glass-wine" d="M8.5 17 C9 24, 14 27.5, 21 27.5 C28 27.5, 33 24, 33.5 17 Q21 19 8.5 17 Z" fill="#6c252b"/>
+            <path class="glass-stroke" d="M6 12 C6 24, 13 28, 21 28 C29 28, 36 24, 36 12"/>
+            <ellipse class="glass-stroke" cx="21" cy="12" rx="15" ry="3.2"/>
+            <path class="glass-stroke" d="M21 28 L20.5 44"/>
+            <ellipse class="glass-stroke" cx="20.5" cy="45.5" rx="9" ry="2.6"/>
+          </svg>
+        </button>
+        <!-- Stop 2: Wine goblet -->
+        <button type="button" class="glass-step" data-glass="1" aria-disabled="true" aria-label="Stop 2, upcoming">
+          <svg class="glass-badge" aria-hidden="true"><use href="#sym-star-yellow"/></svg>
+          <svg class="glass-icon" viewBox="0 0 42 52" aria-hidden="true">
+            <path class="glass-bowl-tint" d="M12 9 C9 18, 10 29, 21 29 C32 29, 33 18, 30 9 Z"/>
+            <path class="glass-wine" d="M11.6 20 C12.4 26, 16 28.5, 21 28.5 C26 28.5, 29.6 26, 30.4 20 Q21 21.8 11.6 20 Z" fill="#9a6a76"/>
+            <path class="glass-stroke" d="M12 9 C9 18, 10 29, 21 29 C32 29, 33 18, 30 9"/>
+            <ellipse class="glass-stroke" cx="21" cy="9" rx="9" ry="2.5"/>
+            <path class="glass-stroke" d="M21 29 L21.4 44"/>
+            <ellipse class="glass-stroke" cx="21.4" cy="45.5" rx="8.8" ry="2.5"/>
+          </svg>
+        </button>
+        <!-- Stop 3: Tulip tasting glass -->
+        <button type="button" class="glass-step" data-glass="2" aria-disabled="true" aria-label="Stop 3, upcoming">
+          <svg class="glass-badge" aria-hidden="true"><use href="#sym-star-yellow"/></svg>
+          <svg class="glass-icon" viewBox="0 0 42 52" aria-hidden="true">
+            <path class="glass-bowl-tint" d="M14 7 C11 16, 13 28, 21 29 C29 28, 31 16, 28 7 Z"/>
+            <path class="glass-wine" d="M13.5 19 C14.4 25.5, 17 28.5, 21 28.5 C25 28.5, 27.6 25.5, 28.5 19 Q21 20.8 13.5 19 Z" fill="#6c252b"/>
+            <path class="glass-stroke" d="M14 7 C11 16, 13 28, 21 29 C29 28, 31 16, 28 7"/>
+            <ellipse class="glass-stroke" cx="21" cy="7" rx="7" ry="2.2"/>
+            <path class="glass-stroke" d="M21 29 L20.6 44"/>
+            <ellipse class="glass-stroke" cx="20.6" cy="45.5" rx="8.2" ry="2.4"/>
+          </svg>
+        </button>
+      </header>
+
+      <main class="screen" id="mainRoot">
+        <!-- 1. Welcome cover -->
+        <section class="screen welcome-screen" id="screenWelcome" aria-labelledby="welcomeTitle">
+          <div class="welcome-head">
+            <h1 class="app-title" id="welcomeTitle">A compass to JR's heart</h1>
+            <p class="subtitle-pill" id="welcomeSubtitle">Three stops. Follow the green flag.</p>
+            <div class="welcome-actions">
+              <button type="button" class="btn-primary" id="startBtn">Start the hunt</button>
+            </div>
+          </div>
+
+          <!-- Editorial pouring wine & sparkler composition -->
+          <svg class="welcome-art" viewBox="0 0 360 250" aria-hidden="true">
+            <!-- Sparklers placed cleanly in open breathing space -->
+            <use href="#sym-spark-pink" x="266" y="42" width="76" height="92"/>
+            <use href="#sym-spark-yellow" x="10" y="138" width="66" height="80"/>
+            <use href="#sym-spark-pink" x="108" y="172" width="54" height="66"/>
+
+            <!-- Stars -->
+            <use href="#sym-star-pink" x="136" y="10" width="40" height="40"/>
+            <use href="#sym-star-yellow" x="180" y="22" width="28" height="28"/>
+            <use href="#sym-star-yellow" x="22" y="88" width="36" height="36"/>
+            <use href="#sym-star-pink" x="118" y="76" width="32" height="32"/>
+            <use href="#sym-star-yellow" x="128" y="116" width="32" height="32"/>
+            <use href="#sym-star-pink" x="212" y="138" width="28" height="28"/>
+            <use href="#sym-star-yellow" x="238" y="158" width="30" height="30"/>
+            <use href="#sym-star-yellow" x="216" y="210" width="24" height="24"/>
+
+            <!-- Pouring burgundy ribbon drawn behind the bottle lip -->
+            <path d="M196 77 C192 98, 184 114, 178 134" fill="none" stroke="#6c252b" stroke-width="5.2" stroke-linecap="round"/>
+            <path d="M196 77 C192 98, 184 114, 178 134" fill="none" stroke="#1b221a" stroke-width="1.3" stroke-linecap="round"/>
+
+            <!-- Top-left horizontal pine bottle -->
+            <g transform="translate(26 24) rotate(10)">
+              <rect x="20" y="8" width="110" height="40" rx="14" fill="#263d31" stroke="#1b221a" stroke-width="2.4"/>
+              <path d="M28 16 C24 22, 24 34, 28 40" fill="none" stroke="#f4e8c1" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
+              <path d="M126 15 C142 15, 150 21, 172 21 L172 32 C150 32, 142 39, 126 39 Z" fill="#263d31" stroke="#1b221a" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="48" y="12" width="48" height="32" rx="4" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+              <path d="M56 30 C63 20, 72 35, 81 24 C85 20, 88 30, 90 27" fill="none" stroke="#1b221a" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M104 16 L120 16 M106 21 L117 21" stroke="#f4e8c1" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+              <rect x="171" y="19.5" width="7" height="14" rx="2" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+            </g>
+
+            <!-- Tall right goblet -->
+            <g transform="translate(214 34) rotate(5)">
+              <path d="M10 10 C2 28, 6 52, 27 52 C48 52, 52 28, 44 10 Z" fill="#f4e8c1" fill-opacity="0.82" stroke="#1b221a" stroke-width="2.3"/>
+              <path d="M9 28 C10 42, 16 49, 27 49 C38 49, 44 42, 45 28 Q27 32 9 28 Z" fill="#6c252b"/>
+              <ellipse cx="27" cy="10" rx="17" ry="4.5" fill="#f4e8c1" fill-opacity="0.5" stroke="#1b221a" stroke-width="2.1"/>
+              <path d="M27 52 L25 96" stroke="#1b221a" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M27 52 L25 96" stroke="#ecd89e" stroke-width="1.1" stroke-linecap="round"/>
+              <ellipse cx="24" cy="98" rx="17" ry="5" fill="#ecd89e" stroke="#1b221a" stroke-width="2.2"/>
+            </g>
+
+            <!-- Tilted mauve coupe on right -->
+            <g transform="translate(254 128) rotate(-10)">
+              <path d="M6 12 C2 28, 8 44, 29 44 C50 44, 56 28, 52 12 Z" fill="#f4e8c1" fill-opacity="0.8" stroke="#1b221a" stroke-width="2.2"/>
+              <path d="M8 29 C12 39, 19 42, 29 42 C39 42, 46 39, 50 29 Q29 33 8 29 Z" fill="#9a6a76"/>
+              <ellipse cx="29" cy="12" rx="23" ry="5.5" fill="#f4e8c1" fill-opacity="0.45" stroke="#1b221a" stroke-width="2"/>
+              <path d="M29 44 L29 74" stroke="#1b221a" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="29" cy="76" rx="17" ry="4.8" fill="#ecd89e" stroke="#1b221a" stroke-width="2.1"/>
+            </g>
+
+            <!-- Centre Burgundy glass catching the pour -->
+            <g transform="translate(154 122) rotate(-3)">
+              <path d="M9 9 C3 26, 7 44, 23 44 C39 44, 43 26, 37 9 Z" fill="#f4e8c1" fill-opacity="0.86" stroke="#1b221a" stroke-width="2.2"/>
+              <path d="M9.5 24 C11 36, 15 41.5, 23 41.5 C31 41.5, 35 36, 36.5 24 Q23 27.5 9.5 24 Z" fill="#6c252b"/>
+              <ellipse cx="23" cy="9" rx="14" ry="4" fill="#f4e8c1" fill-opacity="0.5" stroke="#1b221a" stroke-width="2"/>
+              <path d="M23 44 L24 84" stroke="#1b221a" stroke-width="2.4" stroke-linecap="round"/>
+              <ellipse cx="24" cy="86" rx="14" ry="4.2" fill="#ecd89e" stroke="#1b221a" stroke-width="2.1"/>
+            </g>
+
+            <!-- Left standing wine bottle -->
+            <g transform="translate(66 106) rotate(-7)">
+              <rect x="6" y="42" width="44" height="72" rx="14" fill="#263d31" stroke="#1b221a" stroke-width="2.4"/>
+              <path d="M18 14 L38 14 C38 28, 46 34, 48 48 L8 48 C10 34, 18 28, 18 14 Z" fill="#263d31" stroke="#1b221a" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="17" y="8" width="22" height="8" rx="2.5" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+              <rect x="10" y="64" width="36" height="36" rx="4" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+              <path d="M16 80 C21 71, 27 86, 33 76 C37 71, 39 81, 41 79" fill="none" stroke="#1b221a" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M15 44 C15 36, 19 30, 21 22" stroke="#f4e8c1" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+            </g>
+
+            <!-- Bottom-right angled wine bottle -->
+            <g transform="translate(226 156) rotate(40)">
+              <rect x="8" y="34" width="40" height="78" rx="14" fill="#263d31" stroke="#1b221a" stroke-width="2.4"/>
+              <path d="M20 8 L36 8 C36 22, 43 28, 46 42 L10 42 C13 28, 20 22, 20 8 Z" fill="#263d31" stroke="#1b221a" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="19" y="2" width="18" height="8" rx="2.5" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+              <rect x="12" y="56" width="32" height="30" rx="4" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+              <path d="M17 70 C22 63, 27 76, 33 67 C36 63, 38 71, 40 69" fill="none" stroke="#1b221a" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M16 38 L22 18" stroke="#f4e8c1" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+            </g>
+
+            <!-- Ink speckles -->
+            <g fill="#1b221a">
+              <circle cx="152" cy="68" r="1.8"/>
+              <circle cx="164" cy="96" r="1.5"/>
+              <circle cx="206" cy="86" r="1.6"/>
+              <circle cx="242" cy="120" r="1.7"/>
+              <circle cx="62" cy="144" r="1.6"/>
+              <circle cx="142" cy="166" r="1.5"/>
+              <circle cx="204" cy="192" r="1.7"/>
+            </g>
+          </svg>
+        </section>
+
+        <!-- 2. Live navigation -->
+        <section class="screen nav-screen" id="screenNav" aria-label="Live compass navigation" hidden>
+          <div class="coaster-stage">
+            <!-- Cream circular coaster dial -->
+            <svg class="coaster-svg" viewBox="0 0 280 280" aria-hidden="true">
+              <!-- Outer cream coaster with subtle organic silhouette -->
+              <path d="M140 8 C211 7, 271 67, 272 139 C273 212, 212 271, 141 272 C68 273, 9 213, 8 141 C7 68, 68 9, 140 8 Z" fill="#f4e8c1" stroke="#1b221a" stroke-width="2.6"/>
+              <!-- Soft inner tinted ring -->
+              <circle cx="140" cy="140" r="118" fill="none" stroke="#ecd89e" stroke-width="10"/>
+              <circle cx="140" cy="140" r="118" fill="none" stroke="#1b221a" stroke-width="1.3" stroke-dasharray="9 6" opacity="0.65"/>
+              <!-- Subtle dial ticks -->
+              <g stroke="#1b221a" stroke-linecap="round">
+                <line x1="140" y1="26" x2="140" y2="38" stroke-width="2.2"/>
+                <line x1="140" y1="242" x2="140" y2="254" stroke-width="2"/>
+                <line x1="26" y1="140" x2="38" y2="140" stroke-width="2"/>
+                <line x1="242" y1="140" x2="254" y2="140" stroke-width="2"/>
+                <line x1="83" y1="41" x2="88" y2="50" stroke-width="1.5" opacity="0.7"/>
+                <line x1="197" y1="41" x2="192" y2="50" stroke-width="1.5" opacity="0.7"/>
+                <line x1="41" y1="83" x2="50" y2="88" stroke-width="1.5" opacity="0.7"/>
+                <line x1="239" y1="83" x2="230" y2="88" stroke-width="1.5" opacity="0.7"/>
+                <line x1="41" y1="197" x2="50" y2="192" stroke-width="1.5" opacity="0.7"/>
+                <line x1="239" y1="197" x2="230" y2="192" stroke-width="1.5" opacity="0.7"/>
+                <line x1="83" y1="239" x2="88" y2="230" stroke-width="1.5" opacity="0.7"/>
+                <line x1="197" y1="239" x2="192" y2="230" stroke-width="1.5" opacity="0.7"/>
+              </g>
+              <!-- Four diagonal colour dots -->
+              <circle cx="62" cy="62" r="4.2" fill="#f7e775" stroke="#1b221a" stroke-width="1.4"/>
+              <circle cx="218" cy="62" r="4.2" fill="#f0c3ce" stroke="#1b221a" stroke-width="1.4"/>
+              <circle cx="218" cy="218" r="4.2" fill="#f7e775" stroke="#1b221a" stroke-width="1.4"/>
+              <circle cx="62" cy="218" r="4.2" fill="#f0c3ce" stroke="#1b221a" stroke-width="1.4"/>
+              <!-- Fixed top heading notch ("straight ahead") -->
+              <path d="M140 13 L147 23 L133 23 Z" fill="#263d31" stroke="#1b221a" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+
+            <!-- Rotating green-flag / red-flag needle -->
+            <div class="needle-layer" id="needleLayer" role="img" aria-label="Compass pointer with a green flag pointing toward the stop and a red flag pointing opposite">
+              <svg class="needle-svg" viewBox="0 0 280 280" aria-hidden="true">
+                <!-- Tapering flagpole kept comfortably inside the inner ring -->
+                <path d="M138.3 46 L141.7 46 L142.2 232 L137.8 232 Z" fill="#263d31" stroke="#1b221a" stroke-width="1.8" stroke-linejoin="round"/>
+
+                <!-- GREEN FLAG (forward = 0 deg, toward stop) -->
+                <path d="M141 52 C156 47, 168 58, 188 52 C184 64, 184 76, 189 88 C169 93, 156 83, 141 88 Z" fill="#1f7a3a" stroke="#1b221a" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Subtle wave highlight strokes on green flag -->
+                <path d="M149 62 C159 59, 168 65, 178 62" fill="none" stroke="#f4e8c1" stroke-width="1.7" stroke-linecap="round" opacity="0.62"/>
+                <path d="M149 77 C158 75, 166 80, 175 77" fill="none" stroke="#f4e8c1" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+                <!-- Sharp green tip finial pointing straight ahead -->
+                <path d="M140 34 L147.5 48 L132.5 48 Z" fill="#1f7a3a" stroke="#1b221a" stroke-width="2.1" stroke-linejoin="round"/>
+                <!-- Tiny bright butter-yellow star perched by the green flag -->
+                <path d="M126 52 L128.2 57 L133.5 57.2 L129.4 60.5 L130.8 65.8 L126 62.9 L121.2 65.8 L122.6 60.5 L118.5 57.2 L123.8 57 Z" fill="#f7e775" stroke="#1b221a" stroke-width="1.4" stroke-linejoin="round"/>
+
+                <!-- RED FLAG (opposite = 180 deg, turn around) -->
+                <path d="M139 194 C126 198, 115 190, 96 195 L106 211 L96 226 C115 222, 126 230, 139 226 Z" fill="#a3232f" stroke="#1b221a" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Subtle wave highlight on red flag -->
+                <path d="M131 205 C122 208, 115 203, 107 206" fill="none" stroke="#f0c3ce" stroke-width="1.5" stroke-linecap="round" opacity="0.58"/>
+                <!-- Bottom red finial -->
+                <circle cx="140" cy="235" r="4.8" fill="#a3232f" stroke="#1b221a" stroke-width="2"/>
+
+                <!-- Centre pivot pin -->
+                <circle cx="140" cy="140" r="10.5" fill="#263d31" stroke="#1b221a" stroke-width="2.4"/>
+                <circle cx="140" cy="140" r="3.8" fill="#f7e775" stroke="#1b221a" stroke-width="1.4"/>
+              </svg>
+            </div>
+
+            <!-- Inline overlay inside the coaster (wake / locating / denied) -->
+            <div class="coaster-overlay" id="overlayWake" hidden>
+              <p class="coaster-overlay__title">Welcome back</p>
+              <p class="coaster-overlay__text">Safari rests the compass when you close the tab.</p>
+              <button type="button" class="btn-primary" id="wakeCompassBtn">Tap to wake compass</button>
+            </div>
+
+            <div class="coaster-overlay" id="overlayLocating" hidden>
+              <div class="locating-stars" aria-hidden="true">
+                <svg><use href="#sym-star-yellow"/></svg>
+                <svg><use href="#sym-star-pink"/></svg>
+                <svg><use href="#sym-star-yellow"/></svg>
+              </div>
+              <p class="coaster-overlay__title">Finding your spot</p>
+              <p class="coaster-overlay__text">Hold the phone flat for a second.</p>
+            </div>
+
+            <div class="coaster-overlay" id="overlayDenied" hidden>
+              <p class="coaster-overlay__title" id="deniedTitle">Compass paused</p>
+              <p class="coaster-overlay__text" id="deniedText">Enable Motion and Location in Safari settings, then reload. You can still follow the distance below.</p>
+              <button type="button" class="btn-secondary" id="retrySensorsBtn">Try again</button>
+            </div>
+          </div>
+
+          <!-- At most one contextual sensor pill -->
+          <p class="sensor-pill" id="sensorPill" role="status" hidden></p>
+
+          <!-- Exact distance + playful status line -->
+          <div class="readout-block">
+            <p class="distance-value" id="distanceValue">--</p>
+            <p class="status-pill" id="statusPill">Follow the green flag</p>
+          </div>
+
+          <!-- Clue card styled like a cream wine-bottle label -->
+          <article class="label-card" aria-labelledby="clueHeading">
+            <div class="label-card__head">
+              <h2 class="label-card__title" id="clueHeading">Stop 1 of 3</h2>
+            </div>
+            <svg class="label-card__scribble" aria-hidden="true"><use href="#sym-scribble"/></svg>
+            <p class="label-card__body" id="clueBody"></p>
+          </article>
+
+          <!-- Discreet 2-second hold manual override -->
+          <div class="hold-wrap">
+            <button type="button" class="hold-btn" id="holdUnlockBtn" aria-label="Hold for two seconds to unlock this stop if you are already there">
+              <svg class="hold-ring" viewBox="0 0 20 20" aria-hidden="true">
+                <circle class="hold-ring__track" cx="10" cy="10" r="8"/>
+                <circle class="hold-ring__fill" id="holdRingFill" cx="10" cy="10" r="8"/>
+              </svg>
+              <span id="holdBtnText">Hold if we're here</span>
+            </button>
+            <p class="storage-note" id="storageNote" hidden>Private mode detected: progress stays while this tab stays open.</p>
+          </div>
+        </section>
+
+        <!-- 3. Arrival reveal -->
+        <section class="screen arrived-screen" id="screenArrived" aria-labelledby="revealName" hidden>
+          <svg class="arrived-crest" viewBox="0 0 220 100" aria-hidden="true">
+            <use href="#sym-spark-yellow" x="14" y="8" width="66" height="80"/>
+            <use href="#sym-spark-pink" x="140" y="8" width="66" height="80"/>
+            <use href="#sym-star-pink" x="74" y="10" width="30" height="30"/>
+            <use href="#sym-star-yellow" x="116" y="14" width="32" height="32"/>
+            <use href="#sym-star-yellow" x="94" y="48" width="32" height="32"/>
+          </svg>
+
+          <article class="label-card arrived-card">
+            <h2 class="reveal-name" id="revealName"></h2>
+            <p class="reveal-tag" id="revealTag">You made it</p>
+            <svg class="label-card__scribble" aria-hidden="true"><use href="#sym-scribble"/></svg>
+            <p class="reveal-note" id="revealNote"></p>
+            <p class="reveal-clue-recap" id="revealClueRecap"></p>
+          </article>
+
+          <button type="button" class="btn-primary" id="nextStopBtn">Next clue</button>
+        </section>
+
+        <!-- 4. Finale tasting card -->
+        <section class="screen finale-screen" id="screenFinale" aria-labelledby="finaleTitle" hidden>
+          <svg class="finale-crest" viewBox="0 0 210 120" aria-hidden="true">
+            <use href="#sym-spark-pink" x="2" y="14" width="58" height="70"/>
+            <use href="#sym-spark-yellow" x="150" y="14" width="58" height="70"/>
+            <use href="#sym-star-yellow" x="88" y="4" width="34" height="34"/>
+            <use href="#sym-star-pink" x="62" y="18" width="24" height="24"/>
+            <use href="#sym-star-pink" x="124" y="18" width="24" height="24"/>
+            <!-- Clinking left glass -->
+            <g transform="translate(68 42) rotate(13)">
+              <path d="M8 6 C3 19, 7 32, 19 32 C31 32, 35 19, 30 6 Z" fill="#f4e8c1" fill-opacity="0.88" stroke="#1b221a" stroke-width="2.1"/>
+              <path d="M8.5 18 C10 27, 13 30, 19 30 C25 30, 28 27, 29.5 18 Q19 20.5 8.5 18 Z" fill="#6c252b"/>
+              <ellipse cx="19" cy="6" rx="11" ry="3" fill="#f4e8c1" stroke="#1b221a" stroke-width="1.9"/>
+              <path d="M19 32 L19 60" stroke="#1b221a" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="19" cy="62" rx="11" ry="3.2" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+            </g>
+            <!-- Clinking right glass -->
+            <g transform="translate(105 49) rotate(-13)">
+              <path d="M8 6 C3 19, 7 32, 19 32 C31 32, 35 19, 30 6 Z" fill="#f4e8c1" fill-opacity="0.88" stroke="#1b221a" stroke-width="2.1"/>
+              <path d="M8.5 18 C10 27, 13 30, 19 30 C25 30, 28 27, 29.5 18 Q19 20.5 8.5 18 Z" fill="#9a6a76"/>
+              <ellipse cx="19" cy="6" rx="11" ry="3" fill="#f4e8c1" stroke="#1b221a" stroke-width="1.9"/>
+              <path d="M19 32 L19 60" stroke="#1b221a" stroke-width="2.2" stroke-linecap="round"/>
+              <ellipse cx="19" cy="62" rx="11" ry="3.2" fill="#ecd89e" stroke="#1b221a" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <h2 class="finale-title" id="finaleTitle">Cheers!</h2>
+          <p class="finale-note" id="finaleNote"></p>
+
+          <article class="label-card menu-card" aria-labelledby="menuHeading">
+            <h3 class="menu-card__title" id="menuHeading">Tonight's flight</h3>
+            <svg class="label-card__scribble" aria-hidden="true"><use href="#sym-scribble"/></svg>
+            <ol class="menu-list" id="finaleList"></ol>
+          </article>
+
+          <div class="replay-area">
+            <button type="button" class="replay-trigger" id="replayTriggerBtn">Replay from the start</button>
+            <div class="replay-confirm" id="replayConfirmBox" hidden>
+              <p class="replay-confirm__text">Reset all three stops?</p>
+              <div class="replay-confirm__btns">
+                <button type="button" class="btn-primary" id="replayYesBtn">Yes, start over</button>
+                <button type="button" class="btn-secondary" id="replayNoBtn">Keep it</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Throttled screen-reader announcement region -->
+      <div class="sr-only" id="liveAnnounce" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+
+  <!-- Completed-stop revisit bottom sheet -->
+  <div class="sheet-backdrop" id="revisitBackdrop" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" id="revisitDialog">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="sheetTitle"></h2>
+          <p class="sheet-stop" id="sheetStop"></p>
+        </div>
+        <button type="button" class="sheet-close" id="sheetCloseBtn" aria-label="Close stop details">
+          <svg width="18" height="18" aria-hidden="true"><use href="#sym-close"/></svg>
+        </button>
+      </div>
+      <svg class="label-card__scribble" aria-hidden="true"><use href="#sym-scribble"/></svg>
+      <p class="label-card__body" id="sheetNote"></p>
+      <p class="reveal-clue-recap" id="sheetClue"></p>
+    </div>
+  </div>
+
+  <!-- Secret demo toolbar mounted only when ?demo=1 -->
+  <aside class="demo-dock" id="demoDock" aria-label="Demo controls" hidden>
+    <div class="demo-dock__bar">
+      <span class="demo-dock__label">Demo mode (in-memory only)</span>
+      <button type="button" class="demo-dock__toggle" id="demoToggleBtn" aria-expanded="false">Open</button>
+    </div>
+    <div class="demo-dock__body" id="demoBody" hidden>
+      <div class="demo-row" id="demoPhases">
+        <span class="demo-row__key">Phase</span>
+        <button type="button" class="demo-chip" data-phase="welcome">Welcome</button>
+        <button type="button" class="demo-chip" data-phase="navigating">Nav</button>
+        <button type="button" class="demo-chip" data-phase="arrived">Arrived</button>
+        <button type="button" class="demo-chip" data-phase="finale">Finale</button>
+      </div>
+      <div class="demo-row" id="demoStops">
+        <span class="demo-row__key">Stop</span>
+        <button type="button" class="demo-chip" data-step="0">I</button>
+        <button type="button" class="demo-chip" data-step="1">II</button>
+        <button type="button" class="demo-chip" data-step="2">III</button>
+      </div>
+      <div class="demo-row">
+        <label class="demo-row__key" for="demoDist">Distance</label>
+        <input class="demo-slider" id="demoDist" type="range" min="0" max="1500" value="420">
+        <span class="demo-val" id="demoDistVal">420 m</span>
+      </div>
+      <div class="demo-row">
+        <label class="demo-row__key" for="demoAngle">Angle</label>
+        <input class="demo-slider" id="demoAngle" type="range" min="-180" max="180" value="14">
+        <span class="demo-val" id="demoAngleVal">14 deg</span>
+      </div>
+      <div class="demo-row" id="demoSensors">
+        <span class="demo-row__key">State</span>
+        <button type="button" class="demo-chip" data-sensor="ok">OK</button>
+        <button type="button" class="demo-chip" data-sensor="wake">Wake</button>
+        <button type="button" class="demo-chip" data-sensor="locating">Locating</button>
+        <button type="button" class="demo-chip" data-sensor="calibrate">Calibrate</button>
+        <button type="button" class="demo-chip" data-sensor="tilt">Tilt</button>
+        <button type="button" class="demo-chip" data-sensor="weak">Weak GPS</button>
+        <button type="button" class="demo-chip" data-sensor="compass-denied">No compass</button>
+        <button type="button" class="demo-chip" data-sensor="loc-denied">No GPS</button>
+        <button type="button" class="demo-chip" data-sensor="banner">Banner</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+       * HUNT CONFIGURATION (edit stops, clues, or bump huntId to reset runs)
+       * ===================================================================== */
+      const HUNT_CONFIG = {
+        huntId: "jr-sydney-2026-12-v1",
+        title: "A compass to JR's heart",
+        subtitle: "Three stops. Follow the green flag.",
+        unlockRadiusMeters: 40,
+        maxUnlockAccuracyMeters: 65,
+        requiredStableReads: 2,
+        minDwellMs: 1500,
+        holdUnlockMs: 2000,
+        magneticDeclinationDeg: 12.7, // Sydney east magnetic declination (deg)
+        finaleHeading: "Cheers!",
+        finaleNote: "Three stops, three glasses, all green flags.",
+        stops: [
+          {
+            roman: "I",
+            name: "Bar DEMO",
+            lat: -33.898485,
+            lng: 151.174690,
+            clue: "First pour: follow the green flag to a tiny neighbourhood spot where bookings are banned, vinyl is spinning, and the wine list is sorted by mood instead of a French textbook.",
+            note: "85 Enmore Rd, Newtown - freezer-cold martinis, low-intervention bottles picked by vibe, and records on all night."
+          },
+          {
+            roman: "II",
+            name: "Famelia",
+            lat: -33.898445,
+            lng: 151.176086,
+            clue: "Short stroll only - barely time for your glass to miss you. Every single bottle in this cosy living room of a wine bar is made or led by women, and tasting flights are strongly encouraged.",
+            note: "55 Enmore Rd, Newtown - boutique wine bar and bottle shop pouring exclusively women-made and women-led wines."
+          },
+          {
+            roman: "III",
+            name: "SPÖN",
+            lat: -33.895853,
+            lng: 151.181184,
+            clue: "Final leg, slightly longer walk - keep chasing the green flag up toward King Street. Named after wild, spontaneous fermentation, this bottle-shop-turned-bar lets you pull almost any bottle off the shelf and have it cracked open by the glass.",
+            note: "256 King St, Newtown - pick a bottle off the shelf, grab some snacks, and toast to passing the green-flag test."
+          }
+        ]
+      };
+
+      const STORAGE_KEY = "jr_compass_state";
+      const SCHEMA_VERSION = 1;
+      const VALID_PHASES = new Set(["welcome", "navigating", "arrived", "finale"]);
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 8; // 50.265
+
+      /* =====================================================================
+       * PURE HELPERS (maths, formatting, state validation, UA detection)
+       * ===================================================================== */
+      function toRad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      function toDeg(rad) {
+        return (rad * 180) / Math.PI;
+      }
+
+      function haversineMeters(lat1, lng1, lat2, lng2) {
+        const R = 6371000;
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a =
+          Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+          Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+          Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+      }
+
+      function bearingDegrees(lat1, lng1, lat2, lng2) {
+        const phi1 = toRad(lat1);
+        const phi2 = toRad(lat2);
+        const dLambda = toRad(lng2 - lng1);
+        const y = Math.sin(dLambda) * Math.cos(phi2);
+        const x =
+          Math.cos(phi1) * Math.sin(phi2) -
+          Math.sin(phi1) * Math.cos(phi2) * Math.cos(dLambda);
+        return (toDeg(Math.atan2(y, x)) + 360) % 360;
+      }
+
+      function normalise360(deg) {
+        return ((deg % 360) + 360) % 360;
+      }
+
+      function normaliseSigned(deg) {
+        const n = ((deg + 180) % 360 + 360) % 360 - 180;
+        return n === -180 ? 180 : n;
+      }
+
+      function magneticToTrueHeading(magneticDeg, declinationDeg, screenAngleDeg = 0) {
+        return normalise360(magneticDeg + declinationDeg + screenAngleDeg);
+      }
+
+      function shortestArcStep(currentDeg, targetDeg, alpha) {
+        const diff = normaliseSigned(targetDeg - currentDeg);
+        if (Math.abs(diff) < 0.08) return currentDeg + diff;
+        return currentDeg + diff * alpha;
+      }
+
+      function formatDistance(meters) {
+        if (meters === null || meters === undefined || Number.isNaN(meters)) return "--";
+        if (meters < 25) return "Almost there";
+        if (meters < 100) return `${Math.round(meters)} m`;
+        if (meters < 1000) return `${Math.round(meters / 5) * 5} m`;
+        return `${(meters / 1000).toFixed(1)} km`;
+      }
+
+      function getDirectionBucket(relDeg, distanceMeters, lastBucket) {
+        if (distanceMeters !== null && distanceMeters <= 45) return "door";
+        if (relDeg === null || relDeg === undefined) return "none";
+
+        const abs = Math.abs(relDeg);
+        const side = relDeg < 0 ? "left" : "right";
+        const pad = 6; // hysteresis degrees
+
+        if (lastBucket === "ahead" && abs <= 25 + pad) return "ahead";
+        if (lastBucket === "back" && abs >= 130 - pad) return "back";
+        if (lastBucket === `slight-${side}` && abs >= 25 - pad && abs <= 70 + pad) return lastBucket;
+        if (lastBucket === `turn-${side}` && abs >= 70 - pad && abs <= 130 + pad) return lastBucket;
+
+        if (abs <= 25) return "ahead";
+        if (abs <= 70) return `slight-${side}`;
+        if (abs <= 130) return `turn-${side}`;
+        return "back";
+      }
+
+      function getStatusCopy(bucket, distanceMeters, warmerTrend) {
+        if (bucket === "door") return { text: "Practically at the door", tone: "green" };
+        if (bucket === "ahead") {
+          if (distanceMeters !== null && distanceMeters < 150) {
+            return { text: "Huge green flag - almost there", tone: "green" };
+          }
+          return { text: "Green flag energy", tone: "green" };
+        }
+        if (bucket === "slight-left") return { text: "Slightly to your left", tone: "neutral" };
+        if (bucket === "slight-right") return { text: "Slightly to your right", tone: "neutral" };
+        if (bucket === "turn-left") return { text: "Turn left", tone: "neutral" };
+        if (bucket === "turn-right") return { text: "Turn right", tone: "neutral" };
+        if (bucket === "back") return { text: "Red flag - turn around", tone: "red" };
+        if (warmerTrend === "warmer") return { text: "Getting warmer", tone: "green" };
+        if (warmerTrend === "colder") return { text: "Getting colder", tone: "red" };
+        return { text: "Walk a few paces to test warmer or colder", tone: "neutral" };
+      }
+
+      function defaultState(huntId) {
+        return { v: SCHEMA_VERSION, huntId, step: 0, phase: "welcome" };
+      }
+
+      function parseStoredState(raw, huntId, stopCount) {
+        const fallback = defaultState(huntId);
+        if (!raw || typeof raw !== "string") return fallback;
+        let data;
+        try {
+          data = JSON.parse(raw);
+        } catch {
+          return fallback;
+        }
+        if (!data || typeof data !== "object") return fallback;
+        if (data.v !== SCHEMA_VERSION) return fallback;
+        if (data.huntId !== huntId) return fallback;
+        if (!VALID_PHASES.has(data.phase)) return fallback;
+        if (!Number.isInteger(data.step) || data.step < 0 || data.step >= stopCount) return fallback;
+
+        let step = data.step;
+        if (data.phase === "welcome") step = 0;
+        if (data.phase === "finale") step = stopCount - 1;
+        return { v: SCHEMA_VERSION, huntId, step, phase: data.phase };
+      }
+
+      function stateRank(st) {
+        if (st.phase === "welcome") return 0;
+        if (st.phase === "navigating") return 1 + st.step * 2;
+        if (st.phase === "arrived") return 2 + st.step * 2;
+        return 100;
+      }
+
+      function isStopCompleted(stopIndex, st) {
+        if (st.phase === "finale") return true;
+        if (st.phase === "arrived") return stopIndex <= st.step;
+        if (st.phase === "navigating") return stopIndex < st.step;
+        return false;
+      }
+
+      function detectInAppBrowser(ua) {
+        if (!ua || typeof ua !== "string") return false;
+        return /\b(Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\/|MicroMessenger|TikTok|BytedanceWebview|musical_ly|Snapchat|LinkedInApp)\b/i.test(ua);
+      }
+
+      /* =====================================================================
+       * APPLICATION STATE & RUNTIME
+       * ===================================================================== */
+      const params = new URLSearchParams(window.location.search);
+      const isDemo = params.get("demo") === "1";
+
+      // Expose pure helpers strictly in demo/test mode for automated verification
+      if (isDemo) {
+        window.__JR_COMPASS_PURE__ = {
+          HUNT_CONFIG,
+          haversineMeters,
+          bearingDegrees,
+          normalise360,
+          normaliseSigned,
+          magneticToTrueHeading,
+          shortestArcStep,
+          formatDistance,
+          getDirectionBucket,
+          getStatusCopy,
+          defaultState,
+          parseStoredState,
+          stateRank,
+          isStopCompleted,
+          detectInAppBrowser
+        };
+      }
+
+      const runtime = {
+        storageBlocked: false,
+        bannerDismissed: false,
+        needsWake: false,
+        compassPermission: "unknown", // "unknown" | "granted" | "denied" | "unsupported"
+        locationPermission: "unknown", // "unknown" | "granted" | "denied" | "unsupported"
+        sensorError: "",
+        watchId: null,
+        orientationBound: false,
+        wakeLock: null,
+        headingTrue: null,
+        compassAccuracy: null,
+        tiltedSince: null,
+        isTilted: false,
+        distanceMeters: null,
+        gpsAccuracy: null,
+        targetBearing: null,
+        relativeAngle: null,
+        displayAngle: 0,
+        lastFrameTs: 0,
+        rafId: null,
+        lastBucket: "none",
+        warmerAnchorDist: null,
+        warmerTrend: null,
+        stableReads: 0,
+        firstStableTs: 0,
+        lastAnnounceTs: 0,
+        lastAnnounceText: "",
+        lastFocusedEl: null,
+        demo: {
+          dist: 420,
+          relAngle: 14,
+          sensor: "ok"
+        }
+      };
+
+      function loadInitialState() {
+        const stopCount = HUNT_CONFIG.stops.length;
+        if (isDemo) {
+          const st = defaultState(HUNT_CONFIG.huntId);
+          const qPhase = params.get("phase");
+          const qStep = Number(params.get("step"));
+          if (qPhase && VALID_PHASES.has(qPhase)) st.phase = qPhase;
+          if (Number.isInteger(qStep) && qStep >= 0 && qStep < stopCount) st.step = qStep;
+          if (st.phase === "welcome") st.step = 0;
+          if (st.phase === "finale") st.step = stopCount - 1;
+          return st;
+        }
+
+        if (params.get("reset") === "1") {
+          try {
+            window.localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            runtime.storageBlocked = true;
+          }
+          try {
+            window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+          } catch {
+            // Ignore in restricted frames
+          }
+          return defaultState(HUNT_CONFIG.huntId);
+        }
+
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          return parseStoredState(raw, HUNT_CONFIG.huntId, stopCount);
+        } catch {
+          runtime.storageBlocked = true;
+          return defaultState(HUNT_CONFIG.huntId);
+        }
+      }
+
+      function saveState(st) {
+        if (isDemo) return;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+          runtime.storageBlocked = false;
+        } catch {
+          runtime.storageBlocked = true;
+        }
+      }
+
+      let state = loadInitialState();
+
+      /* =====================================================================
+       * DOM REFERENCES
+       * ===================================================================== */
+      const els = {
+        canvasShell: document.getElementById("canvasShell"),
+        browserBanner: document.getElementById("browserBanner"),
+        dismissBannerBtn: document.getElementById("dismissBannerBtn"),
+        flightHeader: document.getElementById("flightHeader"),
+        glassBtns: Array.from(document.querySelectorAll("[data-glass]")),
+        screenWelcome: document.getElementById("screenWelcome"),
+        welcomeTitle: document.getElementById("welcomeTitle"),
+        welcomeSubtitle: document.getElementById("welcomeSubtitle"),
+        startBtn: document.getElementById("startBtn"),
+        screenNav: document.getElementById("screenNav"),
+        needleLayer: document.getElementById("needleLayer"),
+        overlayWake: document.getElementById("overlayWake"),
+        wakeCompassBtn: document.getElementById("wakeCompassBtn"),
+        overlayLocating: document.getElementById("overlayLocating"),
+        overlayDenied: document.getElementById("overlayDenied"),
+        deniedTitle: document.getElementById("deniedTitle"),
+        deniedText: document.getElementById("deniedText"),
+        retrySensorsBtn: document.getElementById("retrySensorsBtn"),
+        sensorPill: document.getElementById("sensorPill"),
+        distanceValue: document.getElementById("distanceValue"),
+        statusPill: document.getElementById("statusPill"),
+        clueHeading: document.getElementById("clueHeading"),
+        clueBody: document.getElementById("clueBody"),
+        holdUnlockBtn: document.getElementById("holdUnlockBtn"),
+        holdRingFill: document.getElementById("holdRingFill"),
+        holdBtnText: document.getElementById("holdBtnText"),
+        storageNote: document.getElementById("storageNote"),
+        screenArrived: document.getElementById("screenArrived"),
+        revealName: document.getElementById("revealName"),
+        revealTag: document.getElementById("revealTag"),
+        revealNote: document.getElementById("revealNote"),
+        revealClueRecap: document.getElementById("revealClueRecap"),
+        nextStopBtn: document.getElementById("nextStopBtn"),
+        screenFinale: document.getElementById("screenFinale"),
+        finaleTitle: document.getElementById("finaleTitle"),
+        finaleNote: document.getElementById("finaleNote"),
+        finaleList: document.getElementById("finaleList"),
+        replayTriggerBtn: document.getElementById("replayTriggerBtn"),
+        replayConfirmBox: document.getElementById("replayConfirmBox"),
+        replayYesBtn: document.getElementById("replayYesBtn"),
+        replayNoBtn: document.getElementById("replayNoBtn"),
+        revisitBackdrop: document.getElementById("revisitBackdrop"),
+        revisitDialog: document.getElementById("revisitDialog"),
+        sheetTitle: document.getElementById("sheetTitle"),
+        sheetStop: document.getElementById("sheetStop"),
+        sheetNote: document.getElementById("sheetNote"),
+        sheetClue: document.getElementById("sheetClue"),
+        sheetCloseBtn: document.getElementById("sheetCloseBtn"),
+        liveAnnounce: document.getElementById("liveAnnounce"),
+        demoDock: document.getElementById("demoDock"),
+        demoToggleBtn: document.getElementById("demoToggleBtn"),
+        demoBody: document.getElementById("demoBody"),
+        demoDist: document.getElementById("demoDist"),
+        demoDistVal: document.getElementById("demoDistVal"),
+        demoAngle: document.getElementById("demoAngle"),
+        demoAngleVal: document.getElementById("demoAngleVal")
+      };
+
+      /* =====================================================================
+       * WAKE LOCK & SENSORS
+       * ===================================================================== */
+      async function acquireWakeLock() {
+        if (isDemo || document.hidden || state.phase !== "navigating") return;
+        if (!("wakeLock" in navigator) || !navigator.wakeLock) return;
+        try {
+          if (runtime.wakeLock) return;
+          runtime.wakeLock = await navigator.wakeLock.request("screen");
+          runtime.wakeLock.addEventListener("release", () => {
+            runtime.wakeLock = null;
+          });
+        } catch {
+          runtime.wakeLock = null;
+        }
+      }
+
+      function releaseWakeLock() {
+        if (!runtime.wakeLock) return;
+        const lock = runtime.wakeLock;
+        runtime.wakeLock = null;
+        lock.release().catch(() => {});
+      }
+
+      function resetLegTelemetry() {
+        runtime.distanceMeters = null;
+        runtime.targetBearing = null;
+        runtime.relativeAngle = null;
+        runtime.lastBucket = "none";
+        runtime.warmerAnchorDist = null;
+        runtime.warmerTrend = null;
+        runtime.stableReads = 0;
+        runtime.firstStableTs = 0;
+      }
+
+      function handleOrientation(event) {
+        if (isDemo || state.phase !== "navigating" || document.hidden) return;
+
+        let heading = null;
+        if (typeof event.webkitCompassHeading === "number" && !Number.isNaN(event.webkitCompassHeading)) {
+          const screenAngle = (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === "number")
+            ? window.screen.orientation.angle
+            : 0;
+          heading = magneticToTrueHeading(
+            event.webkitCompassHeading,
+            HUNT_CONFIG.magneticDeclinationDeg,
+            screenAngle
+          );
+          if (typeof event.webkitCompassAccuracy === "number") {
+            runtime.compassAccuracy = event.webkitCompassAccuracy;
+          }
+        } else if (event.absolute === true && typeof event.alpha === "number") {
+          heading = normalise360(360 - event.alpha);
+        }
+
+        if (heading !== null) {
+          runtime.headingTrue = heading;
+          if (runtime.targetBearing !== null) {
+            runtime.relativeAngle = normaliseSigned(runtime.targetBearing - heading);
+          }
+          renderTelemetry();
+        }
+
+        // Flat-phone tilt check (1.5 s grace window)
+        if (typeof event.beta === "number" && typeof event.gamma === "number") {
+          const tilted = Math.abs(event.beta) > 55 || Math.abs(event.gamma) > 55;
+          const now = Date.now();
+          if (tilted) {
+            if (runtime.tiltedSince === null) runtime.tiltedSince = now;
+            const nextTilted = now - runtime.tiltedSince > 1500;
+            if (nextTilted !== runtime.isTilted) {
+              runtime.isTilted = nextTilted;
+              renderSensorPill();
+            }
+          } else {
+            runtime.tiltedSince = null;
+            if (runtime.isTilted) {
+              runtime.isTilted = false;
+              renderSensorPill();
+            }
+          }
+        }
+      }
+
+      function handlePosition(pos) {
+        if (isDemo || state.phase !== "navigating" || document.hidden) return;
+        const stop = HUNT_CONFIG.stops[state.step];
+        if (!stop) return;
+
+        runtime.locationPermission = "granted";
+        const { latitude, longitude, accuracy } = pos.coords;
+        const dist = haversineMeters(latitude, longitude, stop.lat, stop.lng);
+        const brg = bearingDegrees(latitude, longitude, stop.lat, stop.lng);
+
+        runtime.distanceMeters = dist;
+        runtime.gpsAccuracy = typeof accuracy === "number" ? accuracy : null;
+        runtime.targetBearing = brg;
+
+        if (runtime.headingTrue !== null) {
+          runtime.relativeAngle = normaliseSigned(brg - runtime.headingTrue);
+        }
+
+        // Warmer / colder trend for distance-only mode
+        if (runtime.warmerAnchorDist === null) {
+          runtime.warmerAnchorDist = dist;
+        } else if (dist <= runtime.warmerAnchorDist - 12) {
+          runtime.warmerTrend = "warmer";
+          runtime.warmerAnchorDist = dist;
+        } else if (dist >= runtime.warmerAnchorDist + 12) {
+          runtime.warmerTrend = "colder";
+          runtime.warmerAnchorDist = dist;
+        }
+
+        // Stability check for automatic arrival unlock
+        const accOk = runtime.gpsAccuracy === null || runtime.gpsAccuracy <= HUNT_CONFIG.maxUnlockAccuracyMeters;
+        if (dist <= HUNT_CONFIG.unlockRadiusMeters && accOk) {
+          const now = Date.now();
+          if (runtime.stableReads === 0) {
+            runtime.stableReads = 1;
+            runtime.firstStableTs = now;
+          } else if (now - runtime.firstStableTs >= HUNT_CONFIG.minDwellMs) {
+            runtime.stableReads += 1;
+          }
+          if (runtime.stableReads >= HUNT_CONFIG.requiredStableReads) {
+            unlockCurrentStop();
+            return;
+          }
+        } else {
+          runtime.stableReads = 0;
+          runtime.firstStableTs = 0;
+        }
+
+        renderNavOverlays();
+        renderTelemetry();
+        renderSensorPill();
+      }
+
+      function handlePositionError(err) {
+        if (isDemo || state.phase !== "navigating") return;
+        if (err && err.code === 1) {
+          runtime.locationPermission = "denied";
+          runtime.sensorError = "Location access is off.";
+        }
+        renderNavOverlays();
+        renderSensorPill();
+      }
+
+      function attachOrientationListener() {
+        if (runtime.orientationBound) return;
+        window.addEventListener("deviceorientation", handleOrientation, true);
+        runtime.orientationBound = true;
+      }
+
+      function startLocationWatch() {
+        if (isDemo || runtime.watchId !== null) return;
+        if (!("geolocation" in navigator)) {
+          runtime.locationPermission = "unsupported";
+          renderNavOverlays();
+          return;
+        }
+        runtime.watchId = navigator.geolocation.watchPosition(
+          handlePosition,
+          handlePositionError,
+          { enableHighAccuracy: true, maximumAge: 3000, timeout: 15000 }
+        );
+      }
+
+      function stopSensors() {
+        if (runtime.watchId !== null && "geolocation" in navigator) {
+          navigator.geolocation.clearWatch(runtime.watchId);
+          runtime.watchId = null;
+        }
+        if (runtime.orientationBound) {
+          window.removeEventListener("deviceorientation", handleOrientation, true);
+          runtime.orientationBound = false;
+        }
+        runtime.stableReads = 0;
+        runtime.firstStableTs = 0;
+        runtime.tiltedSince = null;
+        runtime.isTilted = false;
+        releaseWakeLock();
+      }
+
+      // Must be called synchronously inside a user tap handler for iOS Safari
+      function requestAndStartSensors() {
+        if (isDemo) {
+          runtime.needsWake = false;
+          if (runtime.demo.sensor === "wake") runtime.demo.sensor = "ok";
+          applyDemoSnapshot();
+          return;
+        }
+
+        runtime.needsWake = false;
+        runtime.sensorError = "";
+
+        const DOE = window.DeviceOrientationEvent;
+        if (DOE && typeof DOE.requestPermission === "function") {
+          try {
+            const req = DOE.requestPermission();
+            req.then((res) => {
+              if (res === "granted") {
+                runtime.compassPermission = "granted";
+                attachOrientationListener();
+              } else {
+                runtime.compassPermission = "denied";
+              }
+              renderNavOverlays();
+              renderTelemetry();
+              renderSensorPill();
+            }).catch(() => {
+              runtime.compassPermission = "denied";
+              runtime.sensorError = "Open this link over HTTPS in Safari to use the compass.";
+              renderNavOverlays();
+              renderTelemetry();
+            });
+          } catch {
+            runtime.compassPermission = "denied";
+          }
+        } else if ("DeviceOrientationEvent" in window) {
+          runtime.compassPermission = "granted";
+          attachOrientationListener();
+        } else {
+          runtime.compassPermission = "unsupported";
+        }
+
+        startLocationWatch();
+        acquireWakeLock();
+        ensureAnimationLoop();
+        renderNavOverlays();
+        renderTelemetry();
+      }
+
+      /* =====================================================================
+       * SMOOTH NEEDLE ANIMATION LOOP
+       * ===================================================================== */
+      function ensureAnimationLoop() {
+        if (runtime.rafId !== null) return;
+        runtime.lastFrameTs = performance.now();
+        const tick = (ts) => {
+          runtime.rafId = null;
+          if (state.phase !== "navigating" || document.hidden) return;
+          const dt = Math.min(64, Math.max(8, ts - runtime.lastFrameTs));
+          runtime.lastFrameTs = ts;
+          if (runtime.relativeAngle !== null && !runtime.needsWake) {
+            const alpha = 1 - Math.pow(1 - 0.16, dt / 16.67);
+            runtime.displayAngle = shortestArcStep(runtime.displayAngle, runtime.relativeAngle, alpha);
+            els.needleLayer.style.transform = `rotate(${runtime.displayAngle.toFixed(2)}deg)`;
+          }
+          runtime.rafId = window.requestAnimationFrame(tick);
+        };
+        runtime.rafId = window.requestAnimationFrame(tick);
+      }
+
+      /* =====================================================================
+       * STATE TRANSITIONS
+       * ===================================================================== */
+      function transition(nextPhase, nextStep, options = {}) {
+        const stopCount = HUNT_CONFIG.stops.length;
+        const clampedStep = nextPhase === "welcome"
+          ? 0
+          : nextPhase === "finale"
+            ? stopCount - 1
+            : Math.max(0, Math.min(stopCount - 1, nextStep));
+
+        const phaseChanged = state.phase !== nextPhase || state.step !== clampedStep;
+        state = {
+          v: SCHEMA_VERSION,
+          huntId: HUNT_CONFIG.huntId,
+          step: clampedStep,
+          phase: nextPhase
+        };
+
+        if (!options.skipSave) saveState(state);
+
+        if (nextPhase !== "navigating") {
+          stopSensors();
+          cancelHoldUnlock();
+          runtime.needsWake = false;
+        } else if (phaseChanged) {
+          resetLegTelemetry();
+        }
+
+        if (nextPhase === "arrived" && phaseChanged) {
+          els.screenArrived.classList.remove("is-entering");
+          void els.screenArrived.offsetWidth;
+          els.screenArrived.classList.add("is-entering");
+        }
+
+        if (nextPhase !== "finale") {
+          els.replayConfirmBox.hidden = true;
+          els.replayTriggerBtn.hidden = false;
+        }
+
+        closeRevisitSheet();
+        renderAll(phaseChanged);
+      }
+
+      function unlockCurrentStop() {
+        const stop = HUNT_CONFIG.stops[state.step];
+        transition("arrived", state.step);
+        announce(`Arrived at stop ${state.step + 1}: ${stop.name}.`, true);
+      }
+
+      /* =====================================================================
+       * RENDERING
+       * ===================================================================== */
+      function announce(text, force = false) {
+        if (!text) return;
+        const now = Date.now();
+        if (!force && (text === runtime.lastAnnounceText || now - runtime.lastAnnounceTs < 6000)) return;
+        runtime.lastAnnounceText = text;
+        runtime.lastAnnounceTs = now;
+        els.liveAnnounce.textContent = text;
+      }
+
+      function renderBanner() {
+        const showDemoBanner = isDemo && runtime.demo.sensor === "banner";
+        const show = !runtime.bannerDismissed && (showDemoBanner || detectInAppBrowser(navigator.userAgent));
+        els.browserBanner.hidden = !show;
+      }
+
+      function renderFlightHeader() {
+        const showHeader = state.phase !== "welcome";
+        els.flightHeader.hidden = !showHeader;
+        if (!showHeader) return;
+
+        els.glassBtns.forEach((btn, idx) => {
+          const done = isStopCompleted(idx, state);
+          const active = state.phase === "navigating" && state.step === idx;
+          const stop = HUNT_CONFIG.stops[idx];
+
+          btn.classList.toggle("is-done", done);
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-disabled", done ? "false" : "true");
+
+          if (done) {
+            btn.setAttribute("aria-label", `Revisit stop ${idx + 1}: ${stop.name}`);
+          } else if (active) {
+            btn.setAttribute("aria-label", `Stop ${idx + 1}, in progress`);
+          } else {
+            btn.setAttribute("aria-label", `Stop ${idx + 1}, upcoming`);
+          }
+        });
+      }
+
+      function renderNavOverlays() {
+        const compassBlocked = runtime.compassPermission === "denied" || runtime.compassPermission === "unsupported";
+        const locBlocked = runtime.locationPermission === "denied" || runtime.locationPermission === "unsupported";
+        const locating = !runtime.needsWake && !compassBlocked && !locBlocked && runtime.distanceMeters === null && runtime.headingTrue === null;
+
+        els.overlayWake.hidden = !runtime.needsWake;
+        els.overlayLocating.hidden = !locating;
+
+        const showDenied = !runtime.needsWake && (compassBlocked || (locBlocked && runtime.headingTrue === null));
+        els.overlayDenied.hidden = !showDenied;
+
+        if (showDenied) {
+          if (locBlocked && compassBlocked) {
+            els.deniedTitle.textContent = "Sensors are off";
+            els.deniedText.textContent = "Allow Motion and Location in Safari settings, then reload.";
+          } else if (locBlocked) {
+            els.deniedTitle.textContent = "Location is off";
+            els.deniedText.textContent = "Turn on Location in iOS Settings > Safari, then tap Try again.";
+          } else {
+            els.deniedTitle.textContent = "Compass unavailable";
+            els.deniedText.textContent = runtime.sensorError || "Allow Motion in Safari settings, or follow the distance below.";
+          }
+        }
+
+        const muteNeedle = runtime.needsWake || locating || compassBlocked;
+        els.needleLayer.classList.toggle("is-muted", muteNeedle);
+      }
+
+      function renderSensorPill() {
+        const pill = els.sensorPill;
+        if (state.phase !== "navigating" || runtime.needsWake) {
+          pill.hidden = true;
+          return;
+        }
+
+        const locBlocked = runtime.locationPermission === "denied";
+        const compassBlocked = runtime.compassPermission === "denied" || runtime.compassPermission === "unsupported";
+        const needsCal = !compassBlocked && runtime.compassAccuracy !== null && (runtime.compassAccuracy < 0 || runtime.compassAccuracy > 25);
+        const weakGps = runtime.gpsAccuracy !== null && runtime.gpsAccuracy > 60;
+
+        let msg = "";
+        let isAlert = false;
+
+        if (locBlocked) {
+          msg = "Location is off: check iOS Settings > Safari > Location.";
+          isAlert = true;
+        } else if (needsCal) {
+          msg = "Move your phone in a figure-of-eight to steady the flag.";
+        } else if (runtime.isTilted) {
+          msg = "Hold the phone flatter, like a pocket compass.";
+        } else if (weakGps) {
+          msg = "GPS is fuzzy near these buildings - give it a moment.";
+        }
+
+        pill.textContent = msg;
+        pill.classList.toggle("sensor-pill--alert", isAlert);
+        pill.hidden = !msg;
+      }
+
+      function renderTelemetry() {
+        const compassBlocked = runtime.compassPermission === "denied" || runtime.compassPermission === "unsupported";
+        const distText = runtime.needsWake ? "--" : formatDistance(runtime.distanceMeters);
+        els.distanceValue.textContent = distText;
+
+        if (runtime.needsWake) {
+          els.statusPill.textContent = "Compass resting";
+          els.statusPill.className = "status-pill";
+          return;
+        }
+
+        if (runtime.locationPermission === "denied") {
+          els.statusPill.textContent = "Waiting for location access";
+          els.statusPill.className = "status-pill status-pill--red";
+          return;
+        }
+
+        if (runtime.distanceMeters === null && runtime.headingTrue === null) {
+          els.statusPill.textContent = "Looking for a signal";
+          els.statusPill.className = "status-pill";
+          return;
+        }
+
+        const angleForBucket = compassBlocked ? null : runtime.relativeAngle;
+        const bucket = getDirectionBucket(angleForBucket, runtime.distanceMeters, runtime.lastBucket);
+        runtime.lastBucket = bucket;
+
+        const copy = getStatusCopy(bucket, runtime.distanceMeters, runtime.warmerTrend);
+        els.statusPill.textContent = copy.text;
+        els.statusPill.className = "status-pill";
+        if (copy.tone === "green") els.statusPill.classList.add("status-pill--green");
+        if (copy.tone === "red") els.statusPill.classList.add("status-pill--red");
+
+        announce(`${distText}. ${copy.text}.`);
+      }
+
+      function renderFinaleList() {
+        els.finaleList.innerHTML = "";
+        HUNT_CONFIG.stops.forEach((stop) => {
+          const li = document.createElement("li");
+          li.className = "menu-item";
+
+          const roman = document.createElement("span");
+          roman.className = "menu-item__roman";
+          roman.textContent = `${stop.roman}.`;
+
+          const body = document.createElement("div");
+          const name = document.createElement("p");
+          name.className = "menu-item__name";
+          name.textContent = stop.name;
+          body.appendChild(name);
+
+          if (stop.note) {
+            const note = document.createElement("p");
+            note.className = "menu-item__note";
+            note.textContent = stop.note;
+            body.appendChild(note);
+          }
+
+          li.appendChild(roman);
+          li.appendChild(body);
+          els.finaleList.appendChild(li);
+        });
+      }
+
+      function renderAll(phaseChanged = false) {
+        renderBanner();
+        renderFlightHeader();
+
+        els.screenWelcome.hidden = state.phase !== "welcome";
+        els.screenNav.hidden = state.phase !== "navigating";
+        els.screenArrived.hidden = state.phase !== "arrived";
+        els.screenFinale.hidden = state.phase !== "finale";
+        els.storageNote.hidden = !runtime.storageBlocked || isDemo;
+
+        if (state.phase === "navigating") {
+          const stop = HUNT_CONFIG.stops[state.step];
+          els.clueHeading.textContent = `Stop ${state.step + 1} of ${HUNT_CONFIG.stops.length}`;
+          els.clueBody.textContent = stop.clue;
+          renderNavOverlays();
+          renderTelemetry();
+          renderSensorPill();
+          ensureAnimationLoop();
+          if (phaseChanged) announce(`Stop ${state.step + 1} of ${HUNT_CONFIG.stops.length}. ${stop.clue}`, true);
+        } else if (state.phase === "arrived") {
+          const stop = HUNT_CONFIG.stops[state.step];
+          const isLast = state.step === HUNT_CONFIG.stops.length - 1;
+          els.revealName.textContent = stop.name;
+          els.revealTag.textContent = `Stop ${state.step + 1} of ${HUNT_CONFIG.stops.length} - you made it`;
+          els.revealNote.textContent = stop.note || "";
+          els.revealNote.hidden = !stop.note;
+          els.revealClueRecap.textContent = `“${stop.clue}”`;
+          els.nextStopBtn.textContent = isLast ? "See the full flight" : "Next clue";
+        } else if (state.phase === "finale") {
+          els.finaleTitle.textContent = HUNT_CONFIG.finaleHeading;
+          els.finaleNote.textContent = HUNT_CONFIG.finaleNote;
+          renderFinaleList();
+          if (phaseChanged) announce("All three stops complete.", true);
+        }
+
+        if (isDemo) syncDemoControls();
+      }
+
+      /* =====================================================================
+       * DISCREET 2-SECOND HOLD UNLOCK
+       * ===================================================================== */
+      let holdRaf = null;
+      let holdStart = 0;
+
+      function setHoldProgress(ratio) {
+        const clamped = Math.max(0, Math.min(1, ratio));
+        els.holdRingFill.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
+      }
+
+      function startHoldUnlock(event) {
+        if (state.phase !== "navigating") return;
+        if (event && event.type === "pointerdown" && event.button !== 0) return;
+        if (holdRaf !== null) return;
+
+        holdStart = performance.now();
+        els.holdUnlockBtn.classList.add("is-holding");
+        els.holdBtnText.textContent = "Keep holding...";
+
+        const step = (ts) => {
+          const ratio = (ts - holdStart) / HUNT_CONFIG.holdUnlockMs;
+          setHoldProgress(ratio);
+          if (ratio >= 1) {
+            cancelHoldUnlock();
+            unlockCurrentStop();
+            return;
+          }
+          holdRaf = window.requestAnimationFrame(step);
+        };
+        holdRaf = window.requestAnimationFrame(step);
+      }
+
+      function cancelHoldUnlock() {
+        if (holdRaf !== null) {
+          window.cancelAnimationFrame(holdRaf);
+          holdRaf = null;
+        }
+        els.holdUnlockBtn.classList.remove("is-holding");
+        els.holdBtnText.textContent = "Hold if we're here";
+        setHoldProgress(0);
+      }
+
+      /* =====================================================================
+       * COMPLETED-STOP REVISIT SHEET
+       * ===================================================================== */
+      function openRevisitSheet(stopIndex, triggerEl) {
+        if (!isStopCompleted(stopIndex, state)) return;
+        const stop = HUNT_CONFIG.stops[stopIndex];
+        runtime.lastFocusedEl = triggerEl || document.activeElement;
+        els.sheetTitle.textContent = stop.name;
+        els.sheetStop.textContent = `Stop ${stopIndex + 1} of ${HUNT_CONFIG.stops.length} · ${stop.roman}`;
+        els.sheetNote.textContent = stop.note || "";
+        els.sheetNote.hidden = !stop.note;
+        els.sheetClue.textContent = `“${stop.clue}”`;
+        els.revisitBackdrop.hidden = false;
+        els.revisitDialog.focus();
+      }
+
+      function closeRevisitSheet() {
+        if (els.revisitBackdrop.hidden) return;
+        els.revisitBackdrop.hidden = true;
+        if (runtime.lastFocusedEl && typeof runtime.lastFocusedEl.focus === "function") {
+          runtime.lastFocusedEl.focus();
+        }
+        runtime.lastFocusedEl = null;
+      }
+
+      /* =====================================================================
+       * SECRET DEMO MODE (?demo=1)
+       * ===================================================================== */
+      function applyDemoSnapshot() {
+        const s = runtime.demo.sensor;
+        runtime.needsWake = s === "wake";
+        runtime.compassPermission = s === "compass-denied" ? "denied" : "granted";
+        runtime.locationPermission = s === "loc-denied" ? "denied" : "granted";
+        runtime.compassAccuracy = s === "calibrate" ? 42 : 8;
+        runtime.isTilted = s === "tilt";
+        runtime.gpsAccuracy = s === "weak" ? 95 : 10;
+        runtime.sensorError = "";
+
+        if (s === "locating") {
+          runtime.distanceMeters = null;
+          runtime.headingTrue = null;
+          runtime.relativeAngle = null;
+        } else if (s === "loc-denied") {
+          runtime.distanceMeters = null;
+          runtime.headingTrue = 0;
+          runtime.relativeAngle = null;
+        } else {
+          runtime.distanceMeters = runtime.demo.dist;
+          runtime.headingTrue = 0;
+          runtime.relativeAngle = s === "compass-denied" ? null : runtime.demo.relAngle;
+          if (runtime.relativeAngle !== null) {
+            runtime.displayAngle = runtime.relativeAngle;
+            els.needleLayer.style.transform = `rotate(${runtime.displayAngle}deg)`;
+          }
+          runtime.warmerTrend = s === "compass-denied" ? "warmer" : null;
+        }
+        renderBanner();
+        renderNavOverlays();
+        renderTelemetry();
+        renderSensorPill();
+        syncDemoControls();
+      }
+
+      function syncDemoControls() {
+        document.querySelectorAll("#demoPhases .demo-chip").forEach((b) => {
+          b.classList.toggle("is-on", b.dataset.phase === state.phase);
+        });
+        document.querySelectorAll("#demoStops .demo-chip").forEach((b) => {
+          b.classList.toggle("is-on", Number(b.dataset.step) === state.step);
+        });
+        document.querySelectorAll("#demoSensors .demo-chip").forEach((b) => {
+          b.classList.toggle("is-on", b.dataset.sensor === runtime.demo.sensor);
+        });
+        els.demoDist.value = String(runtime.demo.dist);
+        els.demoDistVal.textContent = formatDistance(runtime.demo.dist);
+        els.demoAngle.value = String(runtime.demo.relAngle);
+        els.demoAngleVal.textContent = `${runtime.demo.relAngle} deg`;
+      }
+
+      function initDemoMode() {
+        const qDist = Number(params.get("dist"));
+        const qRel = Number(params.get("rel"));
+        const qSensor = params.get("sensor");
+        if (Number.isFinite(qDist) && qDist >= 0) runtime.demo.dist = qDist;
+        if (Number.isFinite(qRel)) runtime.demo.relAngle = normaliseSigned(qRel);
+        if (qSensor) runtime.demo.sensor = qSensor;
+
+        const hideBar = params.get("hidebar") === "1";
+        els.demoDock.hidden = hideBar;
+        els.canvasShell.classList.toggle("has-demo", !hideBar);
+
+        els.demoToggleBtn.addEventListener("click", () => {
+          const open = els.demoBody.hidden;
+          els.demoBody.hidden = !open;
+          els.demoToggleBtn.textContent = open ? "Close" : "Open";
+          els.demoToggleBtn.setAttribute("aria-expanded", String(open));
+        });
+
+        document.querySelectorAll("#demoPhases .demo-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            transition(btn.dataset.phase, state.step, { skipSave: true });
+            applyDemoSnapshot();
+          });
+        });
+
+        document.querySelectorAll("#demoStops .demo-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetPhase = state.phase === "welcome" ? "navigating" : state.phase;
+            transition(targetPhase, Number(btn.dataset.step), { skipSave: true });
+            applyDemoSnapshot();
+          });
+        });
+
+        document.querySelectorAll("#demoSensors .demo-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            runtime.demo.sensor = btn.dataset.sensor;
+            runtime.bannerDismissed = false;
+            if (state.phase !== "navigating" && btn.dataset.sensor !== "banner") {
+              transition("navigating", state.step, { skipSave: true });
+            }
+            applyDemoSnapshot();
+          });
+        });
+
+        els.demoDist.addEventListener("input", () => {
+          runtime.demo.dist = Number(els.demoDist.value);
+          applyDemoSnapshot();
+        });
+
+        els.demoAngle.addEventListener("input", () => {
+          runtime.demo.relAngle = Number(els.demoAngle.value);
+          applyDemoSnapshot();
+        });
+
+        applyDemoSnapshot();
+      }
+
+      /* =====================================================================
+       * EVENT WIRING & LIFECYCLE
+       * ===================================================================== */
+      els.dismissBannerBtn.addEventListener("click", () => {
+        runtime.bannerDismissed = true;
+        renderBanner();
+      });
+
+      els.startBtn.addEventListener("click", () => {
+        transition("navigating", 0);
+        requestAndStartSensors();
+      });
+
+      els.wakeCompassBtn.addEventListener("click", () => {
+        requestAndStartSensors();
+      });
+
+      els.retrySensorsBtn.addEventListener("click", () => {
+        requestAndStartSensors();
+      });
+
+      els.nextStopBtn.addEventListener("click", () => {
+        const isLast = state.step >= HUNT_CONFIG.stops.length - 1;
+        if (isLast) {
+          transition("finale", state.step);
+        } else {
+          transition("navigating", state.step + 1);
+          requestAndStartSensors();
+        }
+      });
+
+      els.glassBtns.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          openRevisitSheet(idx, btn);
+        });
+      });
+
+      els.sheetCloseBtn.addEventListener("click", closeRevisitSheet);
+      els.revisitBackdrop.addEventListener("click", (e) => {
+        if (e.target === els.revisitBackdrop) closeRevisitSheet();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeRevisitSheet();
+      });
+
+      // Hold override (touch, mouse, and keyboard Enter/Space)
+      els.holdUnlockBtn.addEventListener("pointerdown", startHoldUnlock);
+      els.holdUnlockBtn.addEventListener("pointerup", cancelHoldUnlock);
+      els.holdUnlockBtn.addEventListener("pointerleave", cancelHoldUnlock);
+      els.holdUnlockBtn.addEventListener("pointercancel", cancelHoldUnlock);
+      els.holdUnlockBtn.addEventListener("contextmenu", (e) => e.preventDefault());
+      els.holdUnlockBtn.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
+          e.preventDefault();
+          startHoldUnlock(e);
+        }
+      });
+      els.holdUnlockBtn.addEventListener("keyup", (e) => {
+        if (e.key === "Enter" || e.key === " ") cancelHoldUnlock();
+      });
+      els.holdUnlockBtn.addEventListener("blur", cancelHoldUnlock);
+
+      // Replay confirmation
+      els.replayTriggerBtn.addEventListener("click", () => {
+        els.replayTriggerBtn.hidden = true;
+        els.replayConfirmBox.hidden = false;
+      });
+      els.replayNoBtn.addEventListener("click", () => {
+        els.replayConfirmBox.hidden = true;
+        els.replayTriggerBtn.hidden = false;
+        els.replayTriggerBtn.focus();
+      });
+      els.replayYesBtn.addEventListener("click", () => {
+        transition("welcome", 0);
+        announce("Hunt reset to the beginning.", true);
+      });
+
+      // Pause sensors when backgrounded; resume or prompt cleanly when visible
+      document.addEventListener("visibilitychange", () => {
+        if (isDemo) return;
+        if (document.hidden) {
+          cancelHoldUnlock();
+          stopSensors();
+          return;
+        }
+        if (state.phase === "navigating") {
+          if (runtime.compassPermission === "granted") {
+            attachOrientationListener();
+            startLocationWatch();
+            acquireWakeLock();
+            ensureAnimationLoop();
+          } else {
+            runtime.needsWake = true;
+            renderNavOverlays();
+            renderTelemetry();
+          }
+        }
+      });
+
+      // Sync across multiple Safari tabs (monotonic progress or full reset)
+      window.addEventListener("storage", (e) => {
+        if (isDemo || e.key !== STORAGE_KEY) return;
+        if (e.newValue === null) {
+          transition("welcome", 0, { skipSave: true });
+          return;
+        }
+        const incoming = parseStoredState(e.newValue, HUNT_CONFIG.huntId, HUNT_CONFIG.stops.length);
+        if (stateRank(incoming) > stateRank(state)) {
+          transition(incoming.phase, incoming.step, { skipSave: true });
+          if (incoming.phase === "navigating" && runtime.compassPermission !== "granted") {
+            runtime.needsWake = true;
+            renderNavOverlays();
+            renderTelemetry();
+          }
+        } else if (incoming.phase === "welcome" && state.phase === "finale") {
+          transition("welcome", 0, { skipSave: true });
+        }
+      });
+
+      /* =====================================================================
+       * BOOT
+       * ===================================================================== */
+      els.welcomeTitle.textContent = HUNT_CONFIG.title;
+      els.welcomeSubtitle.textContent = HUNT_CONFIG.subtitle;
+
+      if (!isDemo && state.phase === "navigating") {
+        // iOS Safari drops compass permission on full reload; keep clue visible and ask to wake
+        runtime.needsWake = true;
+      }
+
+      renderAll(false);
+      if (isDemo) initDemoMode();
+    })();
+  </script>
+</body>
+</html>
